@@ -1,6 +1,19 @@
 # Changelog
 
 
+<a name="v1.1.1-fix-release-tag-references.9"></a>
+## [v1.1.1-fix-release-tag-references.9](https://github.com/PlatformStackPulse/Terraform-module-base-template/compare/v1.1.1-fix-readme-structure.5...v1.1.1-fix-release-tag-references.9) (2026-12-27)
+
+### Bug Fixes
+
+- pin atoms to release tags ([cc7b7a4](https://github.com/PlatformStackPulse/Terraform-module-base-template/commit/cc7b7a4e8b8f7992310e21302fa5f3dd348974f5))
+
+### Documentation
+
+- align README structure with atom pattern ([#2](https://github.com/PlatformStackPulse/Terraform-module-base-template/issues/2)) ([436e598](https://github.com/PlatformStackPulse/Terraform-module-base-template/commit/436e59835ad105f80e4fe2aa0603fd7d017298c9))
+- **changelog:** update CHANGELOG.md [skip ci] ([f64e355](https://github.com/PlatformStackPulse/Terraform-module-base-template/commit/f64e3554e06817c5870e52e42b25ca82bc9f5f0d))
+
+
 <a name="v1.1.1-fix-readme-structure.5"></a>
 ## [v1.1.1-fix-readme-structure.5](https://github.com/PlatformStackPulse/Terraform-module-base-template/compare/v1.1.0...v1.1.1-fix-readme-structure.5) (2026-05-26)
 
