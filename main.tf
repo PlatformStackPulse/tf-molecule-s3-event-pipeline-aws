@@ -4,7 +4,7 @@
 
 # --- Core: S3 Bucket ---
 module "bucket" {
-  source  = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-aws.git?ref=ad2f7ac361eb89f873afe25769246898eb1e34ba"
+  source  = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-aws.git?ref=v1.0.4"
   context = module.this.context
 
   force_destroy = var.force_destroy
@@ -12,7 +12,7 @@ module "bucket" {
 
 # --- Security: Public Access Block (always block — pipeline buckets are never public) ---
 module "public_access_block" {
-  source  = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-public-access-block-aws.git?ref=141d21b8e5af97d018183e11d5e590758aab5d90"
+  source  = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-public-access-block-aws.git?ref=v1.1.0"
   context = module.this.context
 
   bucket_id               = module.bucket.bucket_id
@@ -26,7 +26,7 @@ module "public_access_block" {
 
 # --- Security: Encryption ---
 module "encryption" {
-  source  = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-encryption-aws.git?ref=a3f83c3ef6208f44428345c7bcbd9a8a05bd401d"
+  source  = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-encryption-aws.git?ref=v1.1.0"
   context = module.this.context
 
   bucket_id          = module.bucket.bucket_id
@@ -39,7 +39,7 @@ module "encryption" {
 
 # --- Data Lineage: Versioning (always — enables reprocessing of source data) ---
 module "versioning" {
-  source  = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-versioning-aws.git?ref=6e0bbf0e604f26d50ef1f0459451e8f725f83b22"
+  source  = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-versioning-aws.git?ref=v1.1.0"
   context = module.this.context
 
   bucket_id         = module.bucket.bucket_id
@@ -50,7 +50,7 @@ module "versioning" {
 
 # --- Access Control: Bucket Policy ---
 module "policy" {
-  source  = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-policy-aws.git?ref=c534c331a0cfec621b79d40de92710a97290966d"
+  source  = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-policy-aws.git?ref=v1.1.0"
   context = module.this.context
 
   bucket_id = module.bucket.bucket_id
@@ -61,7 +61,7 @@ module "policy" {
 
 # --- Event Triggers: Notifications (always — this is the molecule's core purpose) ---
 module "notification" {
-  source  = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-notification-aws.git?ref=9eae1fa230a0e4d15c5c6a2065eb85d9e3473857"
+  source  = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-notification-aws.git?ref=v1.1.0"
   context = module.this.context
 
   bucket_id            = module.bucket.bucket_id
@@ -74,7 +74,7 @@ module "notification" {
 
 # --- Data Management: Lifecycle (optional — archive/expire processed data) ---
 module "lifecycle_configuration" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-lifecycle-configuration-aws.git?ref=715e6b5fbcb1e4d77056c28b422937c03cb166c1"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-lifecycle-configuration-aws.git?ref=v1.1.1"
   count  = var.enable_lifecycle ? 1 : 0
 
   context         = module.this.context
